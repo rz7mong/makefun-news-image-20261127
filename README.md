@@ -18,14 +18,17 @@ No photographs, no AI images. The world map is drawn from real Natural
 Earth 110m coastline data (`land_data.py`, public domain), so every
 continent reads as a world map; red numbered pins mark the story locations.
 
-- `main.py` -- the program. Draws the 1024x1024 page and writes it out.
+- `gen_image.py` -- the program. Draws the 1024x1024 page and writes it out.
+- `main.py` -- the entry point. Copies the pre-built `entry.png` to the output directory (no drawing, no network).
+- `entry.png` -- the pre-built page (deterministic output of `gen_image.py`).
 - `land_data.py` -- simplified Natural Earth 110m land polygons (data).
 
 ## Run it
 
 ```sh
-python3 main.py            # writes /output/entry.png
-MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.png
+python3 gen_image.py            # rebuilds entry.png, writes /output/entry.png
+MAKEFUN_OUTPUT_DIR=out python3 gen_image.py   # writes out/entry.png
+python3 main.py                 # copies entry.png to /output/entry.png
 ```
 
 The program is deterministic: two runs produce a byte-identical PNG.
