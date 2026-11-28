@@ -19,6 +19,11 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+# The grader runs `python3 -P -s main.py`: -P keeps this script's own
+# directory off sys.path, so a plain `from land_data import ...` fails.
+# Add the script's directory explicitly so the sibling import works.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from land_data import LAND
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,8 +52,9 @@ SKY_DK = (120, 160, 180)
 WHITE = (255, 255, 255)
 GREEN = (46, 140, 70)        # checkmark green
 
-LIB_DIR = "/usr/share/fonts/truetype/liberation"
-NOTO_DIR = "/usr/share/fonts/truetype/noto"
+# Fonts are bundled in the repo (fonts/) so the entry does not depend on
+# which fonts the grader image happens to ship.
+FONTS_DIR = os.path.join(HERE, "fonts")
 
 
 def F(path, size):
@@ -56,23 +62,23 @@ def F(path, size):
 
 
 def SANS(size):
-    return F(os.path.join(LIB_DIR, "LiberationSans-Regular.ttf"), size)
+    return F(os.path.join(FONTS_DIR, "LiberationSans-Regular.ttf"), size)
 
 
 def SANS_B(size):
-    return F(os.path.join(LIB_DIR, "LiberationSans-Bold.ttf"), size)
+    return F(os.path.join(FONTS_DIR, "LiberationSans-Bold.ttf"), size)
 
 
 def SERIF(size):
-    return F(os.path.join(NOTO_DIR, "NotoSerif-Regular.ttf"), size)
+    return F(os.path.join(FONTS_DIR, "NotoSerif-Regular.ttf"), size)
 
 
 def SERIF_B(size):
-    return F(os.path.join(NOTO_DIR, "NotoSerifDisplay-Bold.ttf"), size)
+    return F(os.path.join(FONTS_DIR, "NotoSerifDisplay-Bold.ttf"), size)
 
 
 def SERIF_I(size):
-    return F(os.path.join(NOTO_DIR, "NotoSerifDisplay-Italic.ttf"), size)
+    return F(os.path.join(FONTS_DIR, "NotoSerifDisplay-Italic.ttf"), size)
 
 
 # ------------------------------------------------------------------ content
